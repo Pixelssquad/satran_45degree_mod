@@ -2,6 +2,8 @@
 
 - Designed by Daniel Nikolajsen, SM7YSA
 
+In firmware directory there is the 45 degrees mod for more elevation precision.
+
 The onboard microprocessor has wifi-capability and can be controlled
 automatically with an easy to use android app that you can install for free from
 Google Play, or with the free PC program Gpredict or other rotctld-compatible
