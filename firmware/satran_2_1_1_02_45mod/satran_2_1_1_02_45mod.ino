@@ -3,7 +3,8 @@
  * Daniel Nikolajsen 2022 <satran@danaco.se>
  * https://satran.danaco.se/
  * Creative Commons BY-NC-SA 2.0
- * 45 degree mod for el... more precision - by Diegooz
+ * 45 degree mod for more precisio inelevation - by Diegooz 
+ * more improvements for stability - by Diegooz
  *******************************************/
 
 #include <ESP8266WiFi.h>
@@ -626,7 +627,7 @@ void turnMotors(int azTarget, int elTarget) { /* Move motor towards target in de
   int newEl = readPosition("elevation");
 
   // Enable motors
-  analogWrite(Pin_PWM, 253);
+  analogWrite(Pin_PWM, 180);
 
   if (abs(newAz - posAz) < 40 && abs(newEl - posEl) < 20 && readAz > 10 && readEl > 10) {  // Dont move if measured sensors differs too much from last known position or lost connection
 
@@ -705,7 +706,7 @@ void turnMotors(int azTarget, int elTarget) { /* Move motor towards target in de
       }
     }
 
-    delay(1);
+    delay(10);
     if (n == 6000) { /*timeout*/
       error = "Motion timeout. Check cables/mechanics and restart device.";
       motionAz = false;
